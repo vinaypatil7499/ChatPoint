@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat - ChatPoint</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/chat.css') }}">
+</head>
+<body>
+    <div class="chat-container">
+        <!-- Left Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="user-profile">
+                    <div class="avatar">{{ user.name[0].upper() }}</div>
+                    <div class="user-info">
+                        <h3>{{ user.name }}</h3>
+                        <span class="status online">Online</span>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="icon-btn" title="Settings">⚙️</button>
+                    <a href="/logout" class="icon-btn" title="Logout">🚪</a>
+                </div>
+            </div>
+            
+            <div class="search-box">
+                <input type="text" id="searchUsers" placeholder="🔍 Search users...">
+            </div>
+            
+            <div class="contacts-list" id="contactsList">
+                <div class="loading">Loading contacts...</div>
+            </div>
+        </div>
+        
+        <!-- Main Chat Area -->
+        <div class="chat-area">
+            <div class="empty-state" id="emptyState">
+                <div class="empty-icon">💬</div>
+                <h2>Welcome to ChatPoint</h2>
+                <p>Select a contact to start chatting</p>
+            </div>
+            
+            <div class="chat-window" id="chatWindow" style="display: none;">
+                <div class="chat-header">
+                    <div class="contact-info">
+                        <div class="avatar" id="chatAvatar">U</div>
+                        <div>
+                            <h3 id="chatName">User Name</h3>
+                            <span class="status" id="chatStatus">Offline</span>
+                        </div>
+                    </div>
+                    <div class="header-actions">
+                        <button class="icon-btn" title="Search">🔍</button>
+                        <button class="icon-btn" title="More">⋮</button>
+                    </div>
+                </div>
+                
+                <div class="messages-area" id="messagesArea">
+                    <!-- Messages will be loaded here -->
+                </div>
+                
+                <div class="typing-indicator" id="typingIndicator" style="display: none;">
+                    <span></span> is typing...
+                </div>
+                
+                <div class="chat-input">
+                    <button class="icon-btn" id="emojiBtn" title="Emoji">😊</button>
+                    <button class="icon-btn" id="attachBtn" title="Attach file">📎</button>
+                    <input type="file" id="fileInput" style="display: none;" accept="image/*,video/*,.pdf,.doc,.docx">
+                    <input type="text" id="messageInput" placeholder="Type a message..." autocomplete="off">
+                    <button class="send-btn" id="sendBtn">
+                        <span>➤</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Image Preview Modal -->
+    <div class="modal" id="imageModal" style="display: none;">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <img id="modalImage" src="" alt="Preview">
+        </div>
+    </div>
+    
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script>
+        const currentUserId = {{ user.id }};
+        const currentUserName = "{{ user.name }}";
+    </script>
+    <script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+</body>
+</html>

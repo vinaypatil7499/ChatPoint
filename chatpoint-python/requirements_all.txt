@@ -1,0 +1,17 @@
+# ChatPoint - All Dependencies (SQLite + MySQL + Oracle)
+# Install all at once: pip install -r requirements_all.txt
+
+# Core Flask dependencies
+Flask==3.0.0
+Flask-SocketIO==5.3.5
+Flask-Login==0.6.3
+python-socketio==5.10.0
+python-engineio==4.8.0
+Werkzeug==3.0.1
+eventlet==0.33.3
+
+# Database drivers
+mysql-connector-python==8.2.0  # For MySQL
+cx_Oracle==8.3.0               # For Oracle
+
+# Note: SQLite is built into Python, no additional package needed
